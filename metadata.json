@@ -1,0 +1,5 @@
+{
+  "name": "Digital Invoicing System",
+  "description": "A full-stack application for managing customers, invoices, and addresses with a REST API and printing capabilities.",
+  "requestFramePermissions": []
+}
