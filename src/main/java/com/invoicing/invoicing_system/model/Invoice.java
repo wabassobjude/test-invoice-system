@@ -19,7 +19,7 @@ public class Invoice {
     private Customer customer;
 
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "billing_address_id")
+    @JoinColumn(name = "billing_address_id", nullable = false)
     private Address billingAddress;
 
     @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL, orphanRemoval = true)
