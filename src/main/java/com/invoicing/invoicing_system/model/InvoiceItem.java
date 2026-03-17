@@ -3,6 +3,8 @@ package com.invoicing.invoicing_system.model;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 @Entity
 @Table(name = "invoice_items")
 public class InvoiceItem {
@@ -12,29 +14,36 @@ public class InvoiceItem {
 
     private String name;
     private Integer quantity;
-    private BigDecimal price;
-    private BigDecimal total;
+    private BigDecimal unitPrice;
+    private BigDecimal totalPrice;
 
     @ManyToOne
     @JoinColumn(name = "invoice_id", nullable = false)
+    @JsonIgnoreProperties({"invoiceItems"})
     private Invoice invoice;
 
     public InvoiceItem() {
     }
 
-    public InvoiceItem(String name, Integer quantity, BigDecimal price, BigDecimal total) {
+    public InvoiceItem(String name, Integer quantity, BigDecimal unitPrice) {
         this.name = name;
         this.quantity = quantity;
-        this.price = price;
-        this.total = total;
+        this.unitPrice = unitPrice;
+        calculateTotalPrice();
     }
 
-    public InvoiceItem(String name, Integer quantity, BigDecimal price, BigDecimal total, Invoice invoice) {
+    public InvoiceItem(String name, Integer quantity, BigDecimal unitPrice, Invoice invoice) {
         this.name = name;
         this.quantity = quantity;
-        this.price = price;
-        this.total = total;
+        this.unitPrice = unitPrice;
         this.invoice = invoice;
+        calculateTotalPrice();
+    }
+
+    public void calculateTotalPrice() {
+        if (this.quantity != null && this.unitPrice != null) {
+            this.totalPrice = this.unitPrice.multiply(new BigDecimal(this.quantity));
+        }
     }
 
     public Long getId() {
@@ -59,22 +68,24 @@ public class InvoiceItem {
 
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
+        calculateTotalPrice();
     }
 
-    public BigDecimal getPrice() {
-        return price;
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
     }
 
-    public void setPrice(BigDecimal price) {
-        this.price = price;
+    public void setUnitPrice(BigDecimal unitPrice) {
+        this.unitPrice = unitPrice;
+        calculateTotalPrice();
     }
 
-    public BigDecimal getTotal() {
-        return total;
+    public BigDecimal getTotalPrice() {
+        return totalPrice;
     }
 
-    public void setTotal(BigDecimal total) {
-        this.total = total;
+    public void setTotalPrice(BigDecimal totalPrice) {
+        this.totalPrice = totalPrice;
     }
 
     public Invoice getInvoice() {

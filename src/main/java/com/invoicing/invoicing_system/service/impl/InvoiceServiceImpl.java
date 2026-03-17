@@ -63,15 +63,38 @@ public class InvoiceServiceImpl implements InvoiceService {
         invoiceRepository.deleteById(id);
     }
 
+    // @Override
+    // public Invoice getById(Long id) {
+    //     Invoice invoice = invoiceRepository.findById(id)
+    //             .orElseThrow(() -> new RuntimeException("Invoice not found with id: " + id));
+    //     // Ensure InvoiceItems are loaded
+    //     if (invoice.getInvoiceItems() != null) {
+    //         invoice.getInvoiceItems().size();
+    //     }
+    //     return invoice;
+    // }
+
     @Override
     public Invoice getById(Long id) {
-        return invoiceRepository.findById(id)
+        return invoiceRepository.findByIdWithItems(id)
                 .orElseThrow(() -> new RuntimeException("Invoice not found with id: " + id));
     }
 
+    // @Override
+    // public List<Invoice> getAll() {
+    //     List<Invoice> invoices = invoiceRepository.findAll();
+    //     // Ensure InvoiceItems are loaded for all invoices
+    //     invoices.forEach(invoice -> {
+    //         if (invoice.getInvoiceItems() != null) {
+    //             invoice.getInvoiceItems().size();
+    //         }
+    //     });
+    //     return invoices;
+    // }
+
     @Override
     public List<Invoice> getAll() {
-        return invoiceRepository.findAll();
+        return invoiceRepository.findAllWithItems();
     }
 
     @Override

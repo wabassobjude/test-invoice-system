@@ -12,7 +12,7 @@ public class Invoice {
     private Long id;
 
     private String invoiceNumber;
-    private BigDecimal totalAmount;
+    private BigDecimal totalAmount = BigDecimal.ZERO;
 
     @ManyToOne
     @JoinColumn(name = "customer_id", nullable = false)
