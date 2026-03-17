@@ -18,32 +18,33 @@ public class InvoiceController {
         this.invoiceService = invoiceService;
     }
 
-    @PostMapping
+    @PostMapping("/create")
     public ResponseEntity<Invoice> createInvoice(@RequestBody Invoice invoice) {
         Invoice createdInvoice = invoiceService.create(invoice);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(createdInvoice);
     }
 
-    @GetMapping
+    @GetMapping("/get-all")
     public ResponseEntity<Page<Invoice>> getAllInvoices(Pageable pageable) {
         Page<Invoice> invoices = invoiceService.getAll(pageable);
         return ResponseEntity.ok(invoices);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/get-one/{id}")
     public ResponseEntity<Invoice> getInvoiceById(@PathVariable Long id) {
         Invoice invoice = invoiceService.getById(id);
         return ResponseEntity.ok(invoice);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<Invoice> updateInvoice(@PathVariable Long id, @RequestBody Invoice invoice) {
         invoice.setId(id);
         Invoice updatedInvoice = invoiceService.update(invoice);
         return ResponseEntity.ok(updatedInvoice);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> deleteInvoice(@PathVariable Long id) {
         invoiceService.delete(id);
         return ResponseEntity.noContent().build();

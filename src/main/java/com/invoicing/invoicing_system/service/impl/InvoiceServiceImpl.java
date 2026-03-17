@@ -1,6 +1,10 @@
 package com.invoicing.invoicing_system.service.impl;
 
+import com.invoicing.invoicing_system.model.Address;
+import com.invoicing.invoicing_system.model.Customer;
 import com.invoicing.invoicing_system.model.Invoice;
+import com.invoicing.invoicing_system.repository.AddressRepository;
+import com.invoicing.invoicing_system.repository.CustomerRepository;
 import com.invoicing.invoicing_system.repository.InvoiceRepository;
 import com.invoicing.invoicing_system.service.InvoiceService;
 import org.springframework.data.domain.Page;
@@ -11,13 +15,35 @@ import java.util.List;
 @Service
 public class InvoiceServiceImpl implements InvoiceService {
     private final InvoiceRepository invoiceRepository;
+    private AddressRepository addressRepository;
+    private CustomerRepository customerRepository;
 
-    public InvoiceServiceImpl(InvoiceRepository invoiceRepository) {
+
+    public InvoiceServiceImpl(InvoiceRepository invoiceRepository, AddressRepository billingAddressRepository, CustomerRepository customerRepository) {
         this.invoiceRepository = invoiceRepository;
+        this.addressRepository = billingAddressRepository;
+        this.customerRepository = customerRepository;
     }
 
     @Override
     public Invoice create(Invoice invoice) {
+        // If the Address Already exist, I just need to find it and pass it to the invoice repository
+        if (invoice.getBillingAddress() != null && invoice.getBillingAddress().getId() != null) {
+            Long addressId = invoice.getBillingAddress().getId();
+            Address existingAddress = addressRepository.findById(addressId)
+                .orElseThrow(() -> new RuntimeException("L'adresse avec l'ID " + addressId + " n'existe pas"));
+                
+            invoice.setBillingAddress(existingAddress);
+        }
+
+        if (invoice.getCustomer() != null && invoice.getCustomer().getId() != null) {
+            Long customerId = invoice.getCustomer().getId();
+            Customer existingCustomer = customerRepository.findById(customerId)
+                .orElseThrow(() -> new RuntimeException("L'adresse avec l'ID " + customerId + " n'existe pas"));
+                
+            invoice.setCustomer(existingCustomer);
+        }
+
         return invoiceRepository.save(invoice);
     }
 

@@ -26,11 +26,12 @@ public class Invoice {
     private List<InvoiceItem> invoiceItems;
 
     public Invoice() {
+        this.totalAmount = BigDecimal.ZERO;
     }
 
-    public Invoice(String invoiceNumber, BigDecimal totalAmount) {
+    public Invoice(String invoiceNumber) {
         this.invoiceNumber = invoiceNumber;
-        this.totalAmount = totalAmount;
+        this.totalAmount = BigDecimal.ZERO;
     }
 
     public Invoice(String invoiceNumber, BigDecimal totalAmount, Customer customer, Address billingAddress) {
@@ -38,6 +39,7 @@ public class Invoice {
         this.totalAmount = totalAmount;
         this.customer = customer;
         this.billingAddress = billingAddress;
+        this.totalAmount = BigDecimal.ZERO;
     }
 
     public Long getId() {
